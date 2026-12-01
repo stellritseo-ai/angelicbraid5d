@@ -1,0 +1,862 @@
+/* ==========================================================================
+   Angelic Braids 5D — Premium Pixel-Perfect Inner Pages
+   About, Services, Portfolios, Reviews, Contact, and Book Appointment
+   ========================================================================== */
+
+/* ---------- Shared Inner Page Hero Banner ---------- */
+.ab-page-hero {
+  position: relative;
+  padding-block: clamp(56px, 7vw, 88px);
+  background: url('/images/angelic-bg.jpg') center / cover no-repeat;
+  overflow: hidden;
+}
+
+.ab-page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(24, 6, 21, 0.88) 0%,
+    rgba(116, 10, 94, 0.76) 58%,
+    rgba(30, 8, 26, 0.84) 100%
+  );
+}
+
+.ab-page-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.ab-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 18px;
+}
+
+.ab-breadcrumb a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ab-breadcrumb a:hover,
+.ab-breadcrumb a:focus-visible {
+  color: #fe6dc6;
+  text-decoration: none;
+}
+
+.ab-breadcrumb-sep {
+  opacity: 0.45;
+}
+
+.ab-breadcrumb [aria-current='page'] {
+  color: #ffb8e3;
+  font-weight: 600;
+}
+
+.ab-page-hero-inner .ab-eyebrow {
+  display: inline-flex;
+  margin-bottom: 14px;
+}
+
+.ab-page-hero-title {
+  font-family: 'Righteous', sans-serif !important;
+  font-size: clamp(32px, 4.4vw, 50px);
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 14px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+
+.ab-page-hero-title span {
+  font-family: 'Righteous', sans-serif !important;
+  color: #ff9ad8;
+}
+
+.ab-page-hero-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+  max-width: 600px;
+}
+
+/* ---------- Shared Inner Section Canvas ---------- */
+.ab-page-section {
+  padding-block: clamp(56px, 6.5vw, 92px);
+  background: var(--ab-surface);
+}
+
+.ab-page-section-white {
+  background: #ffffff;
+}
+
+/* ---------- Filter Pill Tabs (Services & Portfolios) ---------- */
+.ab-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 38px;
+}
+
+.ab-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: var(--ab-radius-pill);
+  border: 1.5px solid rgba(179, 15, 145, 0.2);
+  background: #ffffff;
+  color: var(--ab-ink);
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease,
+    box-shadow 0.22s ease, transform 0.2s ease;
+}
+
+.ab-filter-pill:hover {
+  border-color: var(--ab-primary);
+  color: var(--ab-primary);
+  transform: translateY(-1px);
+}
+
+.ab-filter-pill:focus-visible {
+  outline: 2px solid var(--ab-primary);
+  outline-offset: 2px;
+}
+
+.ab-filter-pill.is-active {
+  background: linear-gradient(135deg, var(--ab-primary) 0%, var(--ab-primary-bright) 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(179, 15, 145, 0.28);
+}
+
+.ab-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(179, 15, 145, 0.1);
+  color: var(--ab-primary);
+}
+
+.ab-filter-pill.is-active .ab-filter-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ABOUT PAGE
+   ========================================================================== */
+.ab-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.ab-about-media {
+  position: relative;
+}
+
+.ab-about-media::before {
+  content: '';
+  position: absolute;
+  inset: 16px -14px -14px 16px;
+  border-radius: var(--ab-radius-lg);
+  border: 2px solid rgba(179, 15, 145, 0.22);
+  pointer-events: none;
+}
+
+.ab-about-photo {
+  position: relative;
+  border-radius: var(--ab-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--ab-shadow-lg);
+  background: #ffffff;
+}
+
+.ab-about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.ab-about-story-card {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(179, 15, 145, 0.14);
+  padding: clamp(28px, 4vw, 44px);
+  box-shadow: var(--ab-shadow-md);
+  position: relative;
+}
+
+.ab-about-story-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 36px;
+  inset-block-start: 0;
+  height: 4px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, var(--ab-primary) 0%, var(--ab-accent) 100%);
+}
+
+.ab-about-story-card .ab-heading {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.ab-about-story-card .ab-heading span {
+  font-family: 'Righteous', sans-serif !important;
+  color: var(--ab-primary);
+}
+
+.ab-about-story-card p {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ab-ink-muted);
+  margin: 0 0 18px;
+}
+
+.ab-about-story-card p:last-of-type {
+  margin-bottom: 28px;
+}
+
+.ab-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.ab-value-card {
+  background: #ffffff;
+  border-radius: var(--ab-radius-lg);
+  border: 1px solid rgba(179, 15, 145, 0.12);
+  padding: 30px 26px;
+  box-shadow: var(--ab-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ab-value-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(179, 15, 145, 0.28);
+  box-shadow: var(--ab-shadow-md);
+}
+
+.ab-value-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--ab-accent-soft);
+  color: var(--ab-primary);
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.ab-value-card h3 {
+  font-family: 'Righteous', sans-serif !important;
+  font-size: 21px;
+  color: var(--ab-ink);
+  margin: 0 0 10px;
+}
+
+.ab-value-card p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ab-ink-muted);
+  margin: 0;
+}
+
+/* Bottom Inline CTA Strip (Shared across inner pages) */
+.ab-cta-banner {
+  margin-top: 60px;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #6b0556 0%, #9f0d81 55%, #b81196 100%);
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--ab-shadow-lg);
+}
+
+.ab-cta-banner-copy {
+  max-width: 600px;
+}
+
+.ab-cta-banner-copy h3 {
+  font-family: 'Righteous', sans-serif !important;
+  font-size: clamp(22px, 2.8vw, 30px);
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.ab-cta-banner-copy p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+}
+
+.ab-cta-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   SERVICES PAGE
+   ========================================================================== */
+.ab-service-card-badge {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: var(--ab-radius-pill);
+  background: rgba(22, 6, 19, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffe3f5;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   PORTFOLIOS / GALLERY PAGE
+   ========================================================================== */
+.ab-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ab-portfolio-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(179, 15, 145, 0.12);
+  background: #231120;
+  cursor: pointer;
+  box-shadow: var(--ab-shadow-sm);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.ab-portfolio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ab-shadow-md);
+}
+
+.ab-portfolio-card:focus-visible {
+  outline: 3px solid var(--ab-primary);
+  outline-offset: 3px;
+}
+
+.ab-portfolio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ab-portfolio-card:hover img {
+  transform: scale(1.08);
+}
+
+.ab-portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 5, 20, 0.06) 35%,
+    rgba(116, 10, 94, 0.88) 100%
+  );
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  text-align: left;
+  transition: opacity 0.28s ease;
+}
+
+.ab-portfolio-card:hover .ab-portfolio-overlay,
+.ab-portfolio-card:focus-visible .ab-portfolio-overlay {
+  opacity: 1;
+}
+
+.ab-portfolio-zoom-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ab-portfolio-zoom {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ab-primary);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.84);
+  transition: transform 0.28s ease;
+}
+
+.ab-portfolio-card:hover .ab-portfolio-zoom,
+.ab-portfolio-card:focus-visible .ab-portfolio-zoom {
+  transform: scale(1);
+}
+
+.ab-portfolio-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ab-portfolio-cat {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffb8e3;
+}
+
+.ab-portfolio-title {
+  font-family: 'Noto Serif', serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   REVIEWS PAGE
+   ========================================================================== */
+.ab-rating-strip {
+  background: #ffffff;
+  border-radius: var(--ab-radius-lg);
+  border: 1px solid rgba(179, 15, 145, 0.14);
+  padding: 24px 32px;
+  box-shadow: var(--ab-shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 42px;
+}
+
+.ab-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ab-rating-score {
+  font-family: 'Righteous', sans-serif !important;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--ab-primary);
+}
+
+.ab-rating-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ab-rating-details p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ab-ink-muted);
+  font-weight: 500;
+}
+
+.ab-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ==========================================================================
+   CONTACT PAGE & BOOK APPOINTMENT PAGE
+   ========================================================================== */
+.ab-contact-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 4.5vw, 52px);
+  align-items: start;
+}
+
+.ab-contact-page-info .ab-heading {
+  text-align: left;
+}
+
+.ab-contact-page-copy {
+  font-size: 15.5px;
+  line-height: 1.82;
+  color: var(--ab-ink-muted);
+  margin: 0 0 24px;
+}
+
+.ab-checklist-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ab-ink);
+  margin: 0 0 12px;
+}
+
+.ab-checklist {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ab-ink-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ab-checklist li .fa {
+  color: var(--ab-primary);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.ab-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ab-info-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(179, 15, 145, 0.14);
+  box-shadow: var(--ab-shadow-sm);
+  text-decoration: none;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+a.ab-info-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ab-primary);
+  box-shadow: var(--ab-shadow-md);
+  text-decoration: none;
+}
+
+.ab-info-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--ab-accent-soft);
+  color: var(--ab-primary);
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ab-info-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ab-info-card-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ab-primary);
+}
+
+.ab-info-card-value {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ab-ink);
+  line-height: 1.45;
+}
+
+/* Light-surface elevated Form Card */
+.ab-form-card {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(179, 15, 145, 0.15);
+  padding: clamp(26px, 3.8vw, 42px);
+  box-shadow: var(--ab-shadow-md);
+  position: relative;
+}
+
+.ab-form-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 36px;
+  inset-block-start: 0;
+  height: 4px;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(90deg, var(--ab-primary) 0%, var(--ab-accent) 100%);
+}
+
+.ab-form-card-title {
+  font-family: 'Righteous', sans-serif !important;
+  font-size: 26px;
+  color: var(--ab-ink);
+  margin: 0 0 6px;
+}
+
+.ab-form-card-sub {
+  font-size: 14px;
+  color: var(--ab-ink-muted);
+  margin: 0 0 26px;
+}
+
+.ab-light-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ab-light-field label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #463a47;
+  margin: 0;
+}
+
+.ab-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ab-input-icon {
+  position: absolute;
+  inset-inline-start: 15px;
+  color: var(--ab-primary);
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.ab-input-wrap.is-textarea .ab-input-icon {
+  inset-block-start: 16px;
+}
+
+.ab-light-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px 0 42px;
+  border-radius: 12px;
+  border: 1.5px solid #e4d8e3;
+  background: #fdfbfd;
+  color: var(--ab-ink);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.ab-light-input::placeholder {
+  color: #968998;
+}
+
+.ab-light-input:focus {
+  outline: none;
+  border-color: var(--ab-primary);
+  box-shadow: 0 0 0 3px rgba(179, 15, 145, 0.14);
+  background: #ffffff;
+}
+
+textarea.ab-light-input {
+  height: 132px;
+  padding: 13px 16px 13px 42px;
+  resize: vertical;
+}
+
+/* Map Card */
+.ab-map-section {
+  margin-top: 56px;
+}
+
+.ab-map-card {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(179, 15, 145, 0.14);
+  overflow: hidden;
+  box-shadow: var(--ab-shadow-md);
+}
+
+.ab-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 26px;
+  border-bottom: 1px solid rgba(179, 15, 145, 0.1);
+}
+
+.ab-map-header h3 {
+  font-family: 'Righteous', sans-serif !important;
+  font-size: 22px;
+  color: var(--ab-ink);
+  margin: 0 0 4px;
+}
+
+.ab-map-header p {
+  font-size: 14px;
+  color: var(--ab-ink-muted);
+  margin: 0;
+}
+
+.ab-map-embed {
+  width: 100%;
+  height: 430px;
+}
+
+.ab-map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Book Appointment Page Wrapper */
+.ab-booking-shell {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.ab-booking-perks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.ab-perk-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(179, 15, 145, 0.14);
+  box-shadow: var(--ab-shadow-sm);
+}
+
+.ab-perk-pill .fa {
+  color: var(--ab-primary);
+  font-size: 18px;
+}
+
+.ab-perk-pill strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ab-ink);
+}
+
+.ab-perk-pill span {
+  display: block;
+  font-size: 12px;
+  color: var(--ab-ink-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS FOR INNER PAGES
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ab-portfolio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ab-reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  .ab-about-grid,
+  .ab-contact-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-values-grid,
+  .ab-booking-perks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .ab-portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ab-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-rating-strip {
+    padding: 20px;
+  }
+
+  .ab-map-embed {
+    height: 340px;
+  }
+}

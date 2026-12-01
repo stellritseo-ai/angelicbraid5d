@@ -1,0 +1,314 @@
+/* React helper styles for sliders, native dialogs, gallery tiles, and 404 page.
+   Preserves 100% of original public/css/style.css design without altering any visual styling. */
+
+/* Enable Owl Carousel containers rendered by React (owl.carousel.css sets display: none until JS init) */
+#banner-slider.owl-carousel,
+#testimonial-slider.owl-carousel {
+  display: block;
+}
+
+/* Banner fade slider */
+#banner-slider .banner-slides-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+#banner-slider .banner-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#banner-slider .banner-slide.is-active {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+#banner-slider .owl-pagination .owl-page {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Testimonial horizontal slider */
+#testimonial-slider .testimonial-track-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+#testimonial-slider .testimonial-track {
+  display: flex;
+  transition: transform 0.7s ease;
+  align-items: flex-start;
+}
+
+#testimonial-slider .testimonial-slide {
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* Native <dialog> for Booking Modal (preserves exact Bootstrap .modal-dialog appearance) */
+dialog.react-booking-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 94vh;
+  width: auto;
+  height: auto;
+  margin: auto;
+  overflow-y: auto;
+}
+
+dialog.react-booking-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.react-booking-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.react-booking-dialog .modal-dialog {
+  margin: 0;
+  pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  dialog.react-booking-dialog .modal-dialog {
+    width: calc(100vw - 30px);
+    max-width: 474px;
+    margin: 0;
+  }
+}
+
+dialog.react-booking-dialog .modal-header .btn-close {
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+
+/* Native <dialog> for Fancybox-style Image Lightbox */
+dialog.react-lightbox-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.react-lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.react-lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.react-lightbox-frame {
+  position: relative;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.react-lightbox-frame img {
+  display: block;
+  max-width: calc(90vw - 30px);
+  max-height: calc(90vh - 30px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.react-lightbox-close {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.react-lightbox-close:hover {
+  background: #b30f91;
+}
+
+.react-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.react-lightbox-nav:hover {
+  background: #b30f91;
+}
+
+.react-lightbox-prev {
+  left: -21px;
+}
+
+.react-lightbox-next {
+  right: -21px;
+}
+
+/* Portfolios UniteGallery-equivalent tile grid (tile_width: 250, tile_height: 200, 5px gap) */
+.portfolio-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+
+@media (min-width: 1200px) {
+  .portfolio-tiles-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.portfolio-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.portfolio-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.portfolio-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 26px;
+  transition: opacity 0.3s ease;
+}
+
+.portfolio-tile:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-tile:hover .portfolio-tile-overlay {
+  opacity: 1;
+}
+
+/* Scoped 404 Page (exact design from 404.php without leaking global body/html styles) */
+.not-found-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #ecf0f1;
+  color: #34495e;
+  font-family: Trebuchet, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.not-found-page .center-div {
+  width: 400px;
+  max-width: 90%;
+  padding: 20px;
+  border-radius: 3px;
+}
+
+.not-found-page h2 {
+  font-family: 'Coda', sans-serif;
+  font-size: 120px;
+  font-weight: normal;
+  text-align: center;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.not-found-page h3 {
+  text-align: center;
+  font-family: 'Coda', sans-serif;
+  margin-top: 10px;
+}
+
+.not-found-page .nf-btn {
+  position: relative;
+  display: block;
+  margin: 30px auto;
+  padding: 0;
+  overflow: hidden;
+  border-width: 0;
+  outline: none;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  background-color: #e74c3c;
+  color: #ecf0f1;
+  transition: background-color 0.3s;
+  cursor: pointer;
+}
+
+.not-found-page .nf-btn:hover,
+.not-found-page .nf-btn:focus {
+  background-color: #c0392b;
+}
+
+.not-found-page .nf-btn span {
+  display: block;
+  padding: 12px 24px;
+  color: #fff;
+}
